@@ -1,0 +1,1183 @@
+{
+  "Class Definition": {
+    "prefix": ["class", "cs-class"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description of the class}",
+      "/// </summary>",
+      "public class ${3:MyClass}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create a new C# class with file-scoped namespace"
+  },
+  "Class with Constructor": {
+    "prefix": ["classc", "cs-class-ctor"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public class ${3:MyClass}",
+      "{",
+      "    public ${3:MyClass}(${4:})",
+      "    {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Create a class with constructor"
+  },
+  "Static Class": {
+    "prefix": ["sclass", "cs-static-class"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public static class ${3:MyClass}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create a static class"
+  },
+  "Abstract Class": {
+    "prefix": ["aclass", "cs-abstract-class"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public abstract class ${3:MyClass}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create an abstract class"
+  },
+  "Sealed Class": {
+    "prefix": ["sealed-class"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public sealed class ${2:MyClass}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create a sealed class"
+  },
+  "Interface": {
+    "prefix": ["interface", "cs-interface"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public interface I${3:MyInterface}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create an interface"
+  },
+  "Record": {
+    "prefix": ["record", "cs-record"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public record ${3:MyRecord}(${4:string Name});",
+      "$0"
+    ],
+    "description": "Create a positional record"
+  },
+  "Record Class": {
+    "prefix": ["recordc", "cs-record-class"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public record class ${3:MyRecord}",
+      "{",
+      "    public required ${4:string} ${5:Name} { get; init; }",
+      "    $0",
+      "}"
+    ],
+    "description": "Create a record class with properties"
+  },
+  "Record Struct": {
+    "prefix": ["records", "cs-record-struct"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public readonly record struct ${2:MyRecord}(${3:int Value});",
+      "$0"
+    ],
+    "description": "Create a readonly record struct"
+  },
+  "Struct": {
+    "prefix": ["struct", "cs-struct"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public readonly struct ${2:MyStruct}",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Create a readonly struct"
+  },
+  "Enum": {
+    "prefix": ["enum", "cs-enum"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "public enum ${3:MyEnum}",
+      "{",
+      "    ${4:Value1},",
+      "    ${5:Value2},",
+      "    ${6:Value3}",
+      "}"
+    ],
+    "description": "Create an enum"
+  },
+  "Flags Enum": {
+    "prefix": ["fenum", "cs-flags-enum"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "[Flags]",
+      "public enum ${2:MyFlags}",
+      "{",
+      "    None = 0,",
+      "    ${3:Flag1} = 1,",
+      "    ${4:Flag2} = 2,",
+      "    ${5:Flag3} = 4,",
+      "    All = ${3:Flag1} | ${4:Flag2} | ${5:Flag3}",
+      "}"
+    ],
+    "description": "Create a flags enum"
+  },
+  "Auto Property": {
+    "prefix": ["prop", "cs-prop"],
+    "body": "public ${1:string} ${2:Name} { get; set; }",
+    "description": "Auto-implemented property"
+  },
+  "Init-Only Property": {
+    "prefix": ["propi", "cs-prop-init"],
+    "body": "public ${1:string} ${2:Name} { get; init; }",
+    "description": "Init-only property"
+  },
+  "Required Property": {
+    "prefix": ["propr", "cs-prop-required"],
+    "body": "public required ${1:string} ${2:Name} { get; init; }",
+    "description": "Required init-only property"
+  },
+  "Full Property": {
+    "prefix": ["propf", "cs-prop-full"],
+    "body": [
+      "private ${1:string} _${2:name};",
+      "public ${1:string} ${3:Name}",
+      "{",
+      "    get => _${2:name};",
+      "    set",
+      "    {",
+      "        _${2:name} = value;",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Full property with backing field"
+  },
+  "Read-Only Property": {
+    "prefix": ["propro", "cs-prop-readonly"],
+    "body": "public ${1:string} ${2:Name} { get; }",
+    "description": "Read-only property"
+  },
+  "Expression Body Property": {
+    "prefix": ["propex"],
+    "body": "public ${1:string} ${2:Name} => ${3:expression};",
+    "description": "Expression-bodied property"
+  },
+  "Constructor": {
+    "prefix": ["ctor", "cs-ctor"],
+    "body": [
+      "public ${1:ClassName}(${2:})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Constructor"
+  },
+  "Primary Constructor": {
+    "prefix": ["pctor", "cs-primary-ctor"],
+    "body": "public class ${1:MyClass}(${2:IService service})",
+    "description": "Primary constructor (C# 12)"
+  },
+  "Method": {
+    "prefix": ["method", "cs-method"],
+    "body": [
+      "/// <summary>",
+      "/// ${1:Description}",
+      "/// </summary>",
+      "public ${2:void} ${3:MethodName}(${4:})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Public method with XML doc"
+  },
+  "Async Method": {
+    "prefix": ["asyncm", "cs-async-method"],
+    "body": [
+      "/// <summary>",
+      "/// ${1:Description}",
+      "/// </summary>",
+      "public async Task${2:<${3:string}>} ${4:MethodName}Async(${5:CancellationToken cancellationToken = default})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Async method returning Task<T>"
+  },
+  "Static Method": {
+    "prefix": ["smethod"],
+    "body": [
+      "public static ${1:void} ${2:MethodName}(${3:})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Static method"
+  },
+  "Extension Method": {
+    "prefix": ["extm", "cs-extension"],
+    "body": [
+      "public static ${1:void} ${2:MethodName}(this ${3:string} ${4:source}${5:})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Extension method"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else": {
+    "prefix": "ifelse",
+    "body": [
+      "if (${1:condition})",
+      "{",
+      "    $2",
+      "}",
+      "else",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "If Null Check": {
+    "prefix": "ifnull",
+    "body": [
+      "if (${1:variable} is null)",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "If null check using pattern matching"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for (var ${1:i} = 0; ${1:i} < ${2:count}; ${1:i}++)",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "Foreach Loop": {
+    "prefix": "foreach",
+    "body": [
+      "foreach (var ${1:item} in ${2:collection})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Foreach loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while (${1:condition})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Do-While Loop": {
+    "prefix": "dowhile",
+    "body": [
+      "do",
+      "{",
+      "    $0",
+      "} while (${1:condition});"
+    ],
+    "description": "Do-while loop"
+  },
+  "Try-Catch": {
+    "prefix": ["try", "trycatch"],
+    "body": [
+      "try",
+      "{",
+      "    $1",
+      "}",
+      "catch (${2:Exception} ${3:ex})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Try-catch block"
+  },
+  "Try-Catch-Finally": {
+    "prefix": "tryf",
+    "body": [
+      "try",
+      "{",
+      "    $1",
+      "}",
+      "catch (${2:Exception} ${3:ex})",
+      "{",
+      "    $4",
+      "}",
+      "finally",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Try-catch-finally block"
+  },
+  "Switch Statement": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:variable})",
+      "{",
+      "    case ${2:value1}:",
+      "        $3",
+      "        break;",
+      "    case ${4:value2}:",
+      "        $5",
+      "        break;",
+      "    default:",
+      "        $0",
+      "        break;",
+      "}"
+    ],
+    "description": "Switch statement"
+  },
+  "Switch Expression": {
+    "prefix": ["switchex", "cs-switch-expr"],
+    "body": [
+      "var ${1:result} = ${2:variable} switch",
+      "{",
+      "    ${3:pattern1} => ${4:value1},",
+      "    ${5:pattern2} => ${6:value2},",
+      "    _ => ${7:defaultValue}",
+      "};"
+    ],
+    "description": "Switch expression (C# 8+)"
+  },
+  "Pattern Matching Is": {
+    "prefix": "ispat",
+    "body": "if (${1:obj} is ${2:Type} ${3:name})\n{\n    $0\n}",
+    "description": "Pattern matching with is"
+  },
+  "Using Statement": {
+    "prefix": "using",
+    "body": "using var ${1:resource} = ${2:new Resource()};",
+    "description": "Using declaration (C# 8+)"
+  },
+  "Using Block": {
+    "prefix": "usingb",
+    "body": [
+      "using (var ${1:resource} = ${2:new Resource()})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Using block"
+  },
+  "Async Await": {
+    "prefix": "await",
+    "body": "var ${1:result} = await ${2:MethodAsync()};",
+    "description": "Await expression with result"
+  },
+  "Task.Run": {
+    "prefix": "taskrun",
+    "body": [
+      "await Task.Run(async () =>",
+      "{",
+      "    $0",
+      "});"
+    ],
+    "description": "Task.Run with async lambda"
+  },
+  "Lock Statement": {
+    "prefix": "lock",
+    "body": [
+      "lock (${1:_lockObject})",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "Lock statement"
+  },
+  "LINQ Select": {
+    "prefix": "lselect",
+    "body": "var ${1:result} = ${2:source}.Select(${3:x} => ${4:x.Property});",
+    "description": "LINQ Select"
+  },
+  "LINQ Where": {
+    "prefix": "lwhere",
+    "body": "var ${1:result} = ${2:source}.Where(${3:x} => ${4:x.Property == value});",
+    "description": "LINQ Where"
+  },
+  "LINQ OrderBy": {
+    "prefix": "lorderby",
+    "body": "var ${1:result} = ${2:source}.OrderBy(${3:x} => ${4:x.Property});",
+    "description": "LINQ OrderBy"
+  },
+  "LINQ GroupBy": {
+    "prefix": "lgroupby",
+    "body": [
+      "var ${1:groups} = ${2:source}",
+      "    .GroupBy(${3:x} => ${4:x.Category})",
+      "    .Select(g => new { Key = g.Key, Items = g.ToList() });"
+    ],
+    "description": "LINQ GroupBy"
+  },
+  "LINQ Query": {
+    "prefix": "lquery",
+    "body": [
+      "var ${1:result} = from ${2:item} in ${3:source}",
+      "                where ${4:item.Property == value}",
+      "                orderby ${5:item.Name}",
+      "                select ${6:item};"
+    ],
+    "description": "LINQ query expression"
+  },
+  "LINQ FirstOrDefault": {
+    "prefix": "lfirst",
+    "body": "var ${1:item} = ${2:source}.FirstOrDefault(${3:x} => ${4:x.Id == id});",
+    "description": "LINQ FirstOrDefault"
+  },
+  "LINQ Any": {
+    "prefix": "lany",
+    "body": "var ${1:exists} = ${2:source}.Any(${3:x} => ${4:x.Property == value});",
+    "description": "LINQ Any"
+  },
+  "LINQ Aggregate": {
+    "prefix": "laggregate",
+    "body": "var ${1:result} = ${2:source}.Aggregate(${3:seed}, (${4:acc}, ${5:x}) => ${6:acc + x});",
+    "description": "LINQ Aggregate"
+  },
+  "Console.WriteLine": {
+    "prefix": ["cw", "writeline"],
+    "body": "Console.WriteLine(${1:$\"$2\"});",
+    "description": "Console.WriteLine"
+  },
+  "Console.ReadLine": {
+    "prefix": "cr",
+    "body": "var ${1:input} = Console.ReadLine();",
+    "description": "Console.ReadLine"
+  },
+  "String Interpolation": {
+    "prefix": "stri",
+    "body": "$$\"${1:text} {${2:variable}}\"",
+    "description": "String interpolation"
+  },
+  "StringBuilder": {
+    "prefix": "sb",
+    "body": [
+      "var ${1:sb} = new StringBuilder();",
+      "${1:sb}.Append(${2:\"text\"});",
+      "${1:sb}.AppendLine(${3:\"line\"});",
+      "var ${4:result} = ${1:sb}.ToString();"
+    ],
+    "description": "StringBuilder usage"
+  },
+  "Dictionary": {
+    "prefix": "dict",
+    "body": "var ${1:dict} = new Dictionary<${2:string}, ${3:int}>\n{\n    [${4:\"key\"}] = ${5:value}\n};",
+    "description": "Dictionary initialization"
+  },
+  "List": {
+    "prefix": "list",
+    "body": "var ${1:list} = new List<${2:string}> { ${3:} };",
+    "description": "List initialization"
+  },
+  "Array": {
+    "prefix": "arr",
+    "body": "var ${1:arr} = new ${2:int}[] { ${3:} };",
+    "description": "Array initialization"
+  },
+  "Null Coalescing": {
+    "prefix": "nc",
+    "body": "${1:variable} ?? ${2:defaultValue}",
+    "description": "Null coalescing operator"
+  },
+  "Null Coalescing Assignment": {
+    "prefix": "nca",
+    "body": "${1:variable} ??= ${2:defaultValue};",
+    "description": "Null coalescing assignment"
+  },
+  "Throw ArgumentNullException": {
+    "prefix": "argnull",
+    "body": "ArgumentNullException.ThrowIfNull(${1:parameter});",
+    "description": "Throw ArgumentNullException.ThrowIfNull"
+  },
+  "Throw ArgumentException": {
+    "prefix": "argex",
+    "body": "ArgumentException.ThrowIfNullOrWhiteSpace(${1:parameter});",
+    "description": "Throw ArgumentException"
+  },
+  "Throw NotImplementedException": {
+    "prefix": "notimpl",
+    "body": "throw new NotImplementedException();",
+    "description": "Throw NotImplementedException"
+  },
+  "Throw InvalidOperationException": {
+    "prefix": "invop",
+    "body": "throw new InvalidOperationException(${1:\"message\"});",
+    "description": "Throw InvalidOperationException"
+  },
+  "XML Doc Summary": {
+    "prefix": ["///", "summary"],
+    "body": [
+      "/// <summary>",
+      "/// ${1:Description}",
+      "/// </summary>"
+    ],
+    "description": "XML documentation summary"
+  },
+  "XML Doc Param": {
+    "prefix": "param",
+    "body": "/// <param name=\"${1:name}\">${2:Description}</param>",
+    "description": "XML documentation param"
+  },
+  "XML Doc Returns": {
+    "prefix": "returns",
+    "body": "/// <returns>${1:Description}</returns>",
+    "description": "XML documentation returns"
+  },
+  "XML Doc Full": {
+    "prefix": "docfull",
+    "body": [
+      "/// <summary>",
+      "/// ${1:Description}",
+      "/// </summary>",
+      "/// <param name=\"${2:param1}\">${3:Parameter description}</param>",
+      "/// <returns>${4:Return description}</returns>",
+      "/// <exception cref=\"${5:ArgumentNullException}\">${6:Exception description}</exception>"
+    ],
+    "description": "Full XML documentation"
+  },
+  "Region": {
+    "prefix": "region",
+    "body": [
+      "#region ${1:Region Name}",
+      "",
+      "$0",
+      "",
+      "#endregion"
+    ],
+    "description": "Region block"
+  },
+  "Dependency Injection Service": {
+    "prefix": ["diserv", "cs-di-service"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public interface I${2:MyService}",
+      "{",
+      "    Task<${3:string}> ${4:GetDataAsync}(${5:CancellationToken cancellationToken = default});",
+      "}",
+      "",
+      "public class ${2:MyService} : I${2:MyService}",
+      "{",
+      "    private readonly ILogger<${2:MyService}> _logger;",
+      "",
+      "    public ${2:MyService}(ILogger<${2:MyService}> logger)",
+      "    {",
+      "        _logger = logger;",
+      "    }",
+      "",
+      "    public async Task<${3:string}> ${4:GetDataAsync}(${5:CancellationToken cancellationToken = default})",
+      "    {",
+      "        $0",
+      "        throw new NotImplementedException();",
+      "    }",
+      "}"
+    ],
+    "description": "DI service with interface and implementation"
+  },
+  "Repository Pattern": {
+    "prefix": ["repo", "cs-repository"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public interface I${2:Entity}Repository",
+      "{",
+      "    Task<${2:Entity}?> GetByIdAsync(${3:int} id, CancellationToken ct = default);",
+      "    Task<IReadOnlyList<${2:Entity}>> GetAllAsync(CancellationToken ct = default);",
+      "    Task<${2:Entity}> AddAsync(${2:Entity} entity, CancellationToken ct = default);",
+      "    Task UpdateAsync(${2:Entity} entity, CancellationToken ct = default);",
+      "    Task DeleteAsync(${3:int} id, CancellationToken ct = default);",
+      "}"
+    ],
+    "description": "Repository interface pattern"
+  },
+  "Options Pattern": {
+    "prefix": ["options", "cs-options"],
+    "body": [
+      "namespace ${1:MyNamespace};",
+      "",
+      "public class ${2:MyOptions}",
+      "{",
+      "    public const string SectionName = \"${3:${2:MyOptions}}\";",
+      "",
+      "    public string ${4:Setting1} { get; set; } = string.Empty;",
+      "    public int ${5:Setting2} { get; set; }",
+      "    public bool ${6:IsEnabled} { get; set; } = true;",
+      "}"
+    ],
+    "description": "Options pattern class"
+  },
+  "Minimal API Endpoint": {
+    "prefix": ["minapi", "cs-minimal-api"],
+    "body": [
+      "app.Map${1|Get,Post,Put,Delete,Patch|}(\"${2:/api/resource}\", async (${3:IService service}) =>",
+      "{",
+      "    $0",
+      "    return Results.Ok();",
+      "})",
+      ".WithName(\"${4:EndpointName}\")",
+      ".WithOpenApi();"
+    ],
+    "description": "Minimal API endpoint"
+  },
+  "API Controller": {
+    "prefix": ["apicontroller", "cs-controller"],
+    "body": [
+      "namespace ${1:MyNamespace}.Controllers;",
+      "",
+      "/// <summary>",
+      "/// ${2:Description}",
+      "/// </summary>",
+      "[ApiController]",
+      "[Route(\"api/[controller]\")]",
+      "public class ${3:My}Controller : ControllerBase",
+      "{",
+      "    private readonly ILogger<${3:My}Controller> _logger;",
+      "",
+      "    public ${3:My}Controller(ILogger<${3:My}Controller> logger)",
+      "    {",
+      "        _logger = logger;",
+      "    }",
+      "",
+      "    /// <summary>",
+      "    /// Get all items",
+      "    /// </summary>",
+      "    [HttpGet]",
+      "    public async Task<ActionResult<IEnumerable<${4:object}>>> GetAll()",
+      "    {",
+      "        $0",
+      "        return Ok(Array.Empty<${4:object}>());",
+      "    }",
+      "",
+      "    /// <summary>",
+      "    /// Get by id",
+      "    /// </summary>",
+      "    [HttpGet(\"{id}\")]",
+      "    public async Task<ActionResult<${4:object}>> GetById(int id)",
+      "    {",
+      "        return NotFound();",
+      "    }",
+      "",
+      "    /// <summary>",
+      "    /// Create new",
+      "    /// </summary>",
+      "    [HttpPost]",
+      "    public async Task<ActionResult<${4:object}>> Create(${4:object} item)",
+      "    {",
+      "        return CreatedAtAction(nameof(GetById), new { id = 0 }, item);",
+      "    }",
+      "}"
+    ],
+    "description": "ASP.NET Core API Controller"
+  },
+  "Entity Framework DbContext": {
+    "prefix": ["dbcontext", "cs-ef-context"],
+    "body": [
+      "namespace ${1:MyNamespace}.Data;",
+      "",
+      "public class ${2:App}DbContext : DbContext",
+      "{",
+      "    public ${2:App}DbContext(DbContextOptions<${2:App}DbContext> options)",
+      "        : base(options) { }",
+      "",
+      "    public DbSet<${3:Entity}> ${3:Entity}s => Set<${3:Entity}>();",
+      "",
+      "    protected override void OnModelCreating(ModelBuilder modelBuilder)",
+      "    {",
+      "        base.OnModelCreating(modelBuilder);",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Entity Framework DbContext"
+  },
+  "Entity Framework Entity": {
+    "prefix": ["entity", "cs-ef-entity"],
+    "body": [
+      "namespace ${1:MyNamespace}.Models;",
+      "",
+      "public class ${2:Entity}",
+      "{",
+      "    public int Id { get; set; }",
+      "    public required string ${3:Name} { get; set; }",
+      "    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;",
+      "    public DateTime? UpdatedAt { get; set; }",
+      "    $0",
+      "}"
+    ],
+    "description": "EF Core entity class"
+  },
+  "xUnit Test": {
+    "prefix": ["xtest", "cs-xunit-test"],
+    "body": [
+      "[Fact]",
+      "public void ${1:TestName}_${2:Scenario}_${3:ExpectedResult}()",
+      "{",
+      "    // Arrange",
+      "    $4",
+      "",
+      "    // Act",
+      "    $5",
+      "",
+      "    // Assert",
+      "    $0",
+      "}"
+    ],
+    "description": "xUnit test method (Arrange-Act-Assert)"
+  },
+  "xUnit Theory": {
+    "prefix": ["xtheory", "cs-xunit-theory"],
+    "body": [
+      "[Theory]",
+      "[InlineData(${1:})]",
+      "[InlineData(${2:})]",
+      "public void ${3:TestName}(${4:string input})",
+      "{",
+      "    // Arrange",
+      "",
+      "    // Act",
+      "    $5",
+      "",
+      "    // Assert",
+      "    $0",
+      "}"
+    ],
+    "description": "xUnit theory with inline data"
+  },
+  "xUnit Async Test": {
+    "prefix": ["xatest"],
+    "body": [
+      "[Fact]",
+      "public async Task ${1:TestName}_${2:Scenario}_${3:ExpectedResult}()",
+      "{",
+      "    // Arrange",
+      "    $4",
+      "",
+      "    // Act",
+      "    $5",
+      "",
+      "    // Assert",
+      "    $0",
+      "}"
+    ],
+    "description": "Async xUnit test"
+  },
+  "NUnit Test": {
+    "prefix": ["ntest", "cs-nunit-test"],
+    "body": [
+      "[Test]",
+      "public void ${1:TestName}()",
+      "{",
+      "    // Arrange",
+      "    $2",
+      "",
+      "    // Act",
+      "    $3",
+      "",
+      "    // Assert",
+      "    Assert.That(${4:actual}, Is.EqualTo(${5:expected}));",
+      "}"
+    ],
+    "description": "NUnit test method"
+  },
+  "MSTest Test": {
+    "prefix": ["mstest", "cs-mstest"],
+    "body": [
+      "[TestMethod]",
+      "public void ${1:TestName}()",
+      "{",
+      "    // Arrange",
+      "    $2",
+      "",
+      "    // Act",
+      "    $3",
+      "",
+      "    // Assert",
+      "    Assert.AreEqual(${4:expected}, ${5:actual});",
+      "}"
+    ],
+    "description": "MSTest test method"
+  },
+  "Test Class xUnit": {
+    "prefix": ["xtclass"],
+    "body": [
+      "namespace ${1:MyNamespace}.Tests;",
+      "",
+      "public class ${2:MyClass}Tests",
+      "{",
+      "    [Fact]",
+      "    public void ${3:Method}_${4:Scenario}_${5:Expected}()",
+      "    {",
+      "        // Arrange",
+      "        $0",
+      "",
+      "        // Act",
+      "",
+      "        // Assert",
+      "    }",
+      "}"
+    ],
+    "description": "xUnit test class"
+  },
+  "Blazor Component": {
+    "prefix": ["blazor", "cs-blazor-component"],
+    "body": [
+      "@page \"/${1:route}\"",
+      "",
+      "<h3>${2:ComponentName}</h3>",
+      "",
+      "@if (_loading)",
+      "{",
+      "    <p>Loading...</p>",
+      "}",
+      "else",
+      "{",
+      "    $0",
+      "}",
+      "",
+      "@code {",
+      "    private bool _loading = true;",
+      "",
+      "    protected override async Task OnInitializedAsync()",
+      "    {",
+      "        _loading = false;",
+      "    }",
+      "}"
+    ],
+    "description": "Blazor page component"
+  },
+  "Blazor Parameter": {
+    "prefix": "bparam",
+    "body": "[Parameter]\npublic ${1:string} ${2:Value} { get; set; } = ${3:string.Empty};",
+    "description": "Blazor parameter property"
+  },
+  "Blazor Inject": {
+    "prefix": "binject",
+    "body": "@inject ${1:IService} ${2:Service}",
+    "description": "Blazor service injection"
+  },
+  "MAUI ContentPage": {
+    "prefix": ["maui-page", "cs-maui-page"],
+    "body": [
+      "namespace ${1:MyNamespace}.Views;",
+      "",
+      "public partial class ${2:MyPage} : ContentPage",
+      "{",
+      "    public ${2:MyPage}()",
+      "    {",
+      "        InitializeComponent();",
+      "    }",
+      "",
+      "    protected override void OnAppearing()",
+      "    {",
+      "        base.OnAppearing();",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "MAUI ContentPage code-behind"
+  },
+  "WPF Command": {
+    "prefix": ["wpfcmd", "cs-relay-command"],
+    "body": [
+      "private RelayCommand? _${1:command};",
+      "public ICommand ${2:Command} => _${1:command} ??= new RelayCommand(${3:Execute}${4:, CanExecute});",
+      "",
+      "private void ${3:Execute}()",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "WPF RelayCommand pattern"
+  },
+  "WPF ViewModel": {
+    "prefix": ["wpfvm", "cs-viewmodel"],
+    "body": [
+      "namespace ${1:MyNamespace}.ViewModels;",
+      "",
+      "public class ${2:Main}ViewModel : INotifyPropertyChanged",
+      "{",
+      "    public event PropertyChangedEventHandler? PropertyChanged;",
+      "",
+      "    private ${3:string} _${4:title} = ${5:string.Empty};",
+      "    public ${3:string} ${6:Title}",
+      "    {",
+      "        get => _${4:title};",
+      "        set",
+      "        {",
+      "            _${4:title} = value;",
+      "            OnPropertyChanged();",
+      "        }",
+      "    }",
+      "",
+      "    protected void OnPropertyChanged([CallerMemberName] string? name = null)",
+      "    {",
+      "        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));",
+      "    }",
+      "}"
+    ],
+    "description": "WPF ViewModel with INotifyPropertyChanged"
+  },
+  "Program.cs Minimal API": {
+    "prefix": ["program-api"],
+    "body": [
+      "var builder = WebApplication.CreateBuilder(args);",
+      "",
+      "// Add services",
+      "builder.Services.AddEndpointsApiExplorer();",
+      "builder.Services.AddSwaggerGen();",
+      "",
+      "var app = builder.Build();",
+      "",
+      "// Configure pipeline",
+      "if (app.Environment.IsDevelopment())",
+      "{",
+      "    app.UseSwagger();",
+      "    app.UseSwaggerUI();",
+      "}",
+      "",
+      "app.UseHttpsRedirection();",
+      "",
+      "app.MapGet(\"/api/${1:items}\", () =>",
+      "{",
+      "    return Results.Ok(new[] { $0 });",
+      "});",
+      "",
+      "app.Run();"
+    ],
+    "description": "Minimal API Program.cs"
+  },
+  "Middleware": {
+    "prefix": ["middleware", "cs-middleware"],
+    "body": [
+      "namespace ${1:MyNamespace}.Middleware;",
+      "",
+      "public class ${2:Custom}Middleware",
+      "{",
+      "    private readonly RequestDelegate _next;",
+      "    private readonly ILogger<${2:Custom}Middleware> _logger;",
+      "",
+      "    public ${2:Custom}Middleware(RequestDelegate next, ILogger<${2:Custom}Middleware> logger)",
+      "    {",
+      "        _next = next;",
+      "        _logger = logger;",
+      "    }",
+      "",
+      "    public async Task InvokeAsync(HttpContext context)",
+      "    {",
+      "        // Before",
+      "        $0",
+      "",
+      "        await _next(context);",
+      "",
+      "        // After",
+      "    }",
+      "}",
+      "",
+      "public static class ${2:Custom}MiddlewareExtensions",
+      "{",
+      "    public static IApplicationBuilder Use${2:Custom}(this IApplicationBuilder builder)",
+      "        => builder.UseMiddleware<${2:Custom}Middleware>();",
+      "}"
+    ],
+    "description": "ASP.NET Core middleware"
+  },
+  "Guard Clause": {
+    "prefix": "guard",
+    "body": [
+      "ArgumentNullException.ThrowIfNull(${1:parameter});",
+      "ArgumentException.ThrowIfNullOrWhiteSpace(${2:stringParam});"
+    ],
+    "description": "Guard clauses"
+  },
+  "Dispose Pattern": {
+    "prefix": ["dispose", "cs-idisposable"],
+    "body": [
+      "private bool _disposed;",
+      "",
+      "protected virtual void Dispose(bool disposing)",
+      "{",
+      "    if (!_disposed)",
+      "    {",
+      "        if (disposing)",
+      "        {",
+      "            $0",
+      "        }",
+      "        _disposed = true;",
+      "    }",
+      "}",
+      "",
+      "public void Dispose()",
+      "{",
+      "    Dispose(true);",
+      "    GC.SuppressFinalize(this);",
+      "}"
+    ],
+    "description": "IDisposable pattern"
+  },
+  "Singleton Pattern": {
+    "prefix": "singleton",
+    "body": [
+      "public sealed class ${1:MySingleton}",
+      "{",
+      "    private static readonly Lazy<${1:MySingleton}> _instance = new(() => new ${1:MySingleton}());",
+      "    public static ${1:MySingleton} Instance => _instance.Value;",
+      "",
+      "    private ${1:MySingleton}() { }",
+      "",
+      "    $0",
+      "}"
+    ],
+    "description": "Thread-safe singleton pattern"
+  },
+  "Builder Pattern": {
+    "prefix": "builder",
+    "body": [
+      "public class ${1:MyObject}Builder",
+      "{",
+      "    private ${2:string} _${3:name} = string.Empty;",
+      "",
+      "    public ${1:MyObject}Builder With${4:Name}(${2:string} ${3:name})",
+      "    {",
+      "        _${3:name} = ${3:name};",
+      "        return this;",
+      "    }",
+      "",
+      "    public ${1:MyObject} Build()",
+      "    {",
+      "        return new ${1:MyObject}",
+      "        {",
+      "            ${4:Name} = _${3:name}",
+      "        };",
+      "    }",
+      "}"
+    ],
+    "description": "Builder pattern"
+  },
+  "Global Using": {
+    "prefix": "gusing",
+    "body": "global using ${1:System.Collections.Generic};",
+    "description": "Global using directive"
+  },
+  "File Scoped Namespace": {
+    "prefix": "ns",
+    "body": "namespace ${1:MyNamespace};",
+    "description": "File-scoped namespace"
+  },
+  "Lambda": {
+    "prefix": "lam",
+    "body": "(${1:x}) => ${2:x.Property}",
+    "description": "Lambda expression"
+  },
+  "Async Lambda": {
+    "prefix": "alam",
+    "body": "async (${1:}) => {\n    $0\n}",
+    "description": "Async lambda"
+  },
+  "Result Pattern": {
+    "prefix": ["result", "cs-result"],
+    "body": [
+      "public class Result<T>",
+      "{",
+      "    public bool IsSuccess { get; }",
+      "    public T? Value { get; }",
+      "    public string? Error { get; }",
+      "",
+      "    private Result(T value) { IsSuccess = true; Value = value; }",
+      "    private Result(string error) { IsSuccess = false; Error = error; }",
+      "",
+      "    public static Result<T> Success(T value) => new(value);",
+      "    public static Result<T> Failure(string error) => new(error);",
+      "}"
+    ],
+    "description": "Result pattern for error handling"
+  },
+  "CancellationToken Check": {
+    "prefix": "ctcheck",
+    "body": "cancellationToken.ThrowIfCancellationRequested();",
+    "description": "CancellationToken check"
+  },
+  "ILogger Log": {
+    "prefix": "logi",
+    "body": "_logger.LogInformation(\"${1:Message} {${2:Param}}\", ${3:value});",
+    "description": "ILogger Information"
+  },
+  "ILogger Log Warning": {
+    "prefix": "logw",
+    "body": "_logger.LogWarning(\"${1:Message} {${2:Param}}\", ${3:value});",
+    "description": "ILogger Warning"
+  },
+  "ILogger Log Error": {
+    "prefix": "loge",
+    "body": "_logger.LogError(${1:ex}, \"${2:Error message} {${3:Param}}\", ${4:value});",
+    "description": "ILogger Error with exception"
+  }
+}

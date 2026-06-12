@@ -1,0 +1,765 @@
+{
+  "name": "peras-dotnet-dev-kit",
+  "displayName": "Peras .NET Dev Kit",
+  "description": "Offline-first C# development experience for VS Code — Solution Explorer, NuGet Manager, Build/Debug/Test integration, IntelliSense, and more. No internet required.",
+  "version": "1.0.2",
+  "publisher": "peras",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "C#",
+    "csharp",
+    ".NET",
+    "dotnet",
+    "offline",
+    "solution explorer",
+    "nuget",
+    "blazor",
+    "maui",
+    "wpf"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peras/peras-dotnet-dev-kit"
+  },
+  "activationEvents": [
+    "workspaceContains:**/*.csproj",
+    "workspaceContains:**/*.sln",
+    "workspaceContains:**/*.slnx",
+    "onLanguage:csharp",
+    "onView:perasSolutionExplorer",
+    "onView:perasWelcome",
+    "onCommand:peras.openSolution",
+    "onCommand:peras.newProject",
+    "onCommand:peras.newSolution",
+    "onCommand:peras.showWelcome",
+    "onCommand:peras.solutionExplorer.addProject",
+    "onCommand:peras.solutionExplorer.addNewProject",
+    "onCommand:peras.solutionExplorer.removeProject",
+    "onCommand:peras.test.debug"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "peras.newProject",
+        "title": "New .NET Project",
+        "category": "Peras",
+        "icon": "$(add)"
+      },
+      {
+        "command": "peras.newSolution",
+        "title": "New Solution",
+        "category": "Peras",
+        "icon": "$(file-directory-create)"
+      },
+      {
+        "command": "peras.openSolution",
+        "title": "Open Solution",
+        "category": "Peras",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "peras.build",
+        "title": "Build Project",
+        "category": "Peras",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "peras.buildSolution",
+        "title": "Build Solution",
+        "category": "Peras",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "peras.run",
+        "title": "Run Project",
+        "category": "Peras",
+        "icon": "$(play)"
+      },
+      {
+        "command": "peras.runWithHotReload",
+        "title": "Run with Hot Reload",
+        "category": "Peras",
+        "icon": "$(flame)"
+      },
+      {
+        "command": "peras.stopHotReload",
+        "title": "Stop Hot Reload",
+        "category": "Peras",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "peras.clean",
+        "title": "Clean Project",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.restore",
+        "title": "Restore NuGet Packages",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.publish",
+        "title": "Publish Project",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.format",
+        "title": "Format Code (dotnet format)",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.nugetManager",
+        "title": "Open NuGet Package Manager",
+        "category": "Peras",
+        "icon": "$(package)"
+      },
+      {
+        "command": "peras.addNuGetPackage",
+        "title": "Add NuGet Package",
+        "category": "Peras",
+        "icon": "$(add)"
+      },
+      {
+        "command": "peras.removeNuGetPackage",
+        "title": "Remove NuGet Package",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.addProjectReference",
+        "title": "Add Project Reference",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.removeProjectReference",
+        "title": "Remove Project Reference",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.addFile",
+        "title": "Add New File",
+        "category": "Peras",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "peras.addFolder",
+        "title": "Add New Folder",
+        "category": "Peras",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "peras.addClass",
+        "title": "Add New Class",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.addInterface",
+        "title": "Add New Interface",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.deleteFile",
+        "title": "Delete",
+        "category": "Peras",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "peras.cutFile",
+        "title": "Cut",
+        "category": "Peras",
+        "icon": "$(diff-removed)"
+      },
+      {
+        "command": "peras.copyFile",
+        "title": "Copy",
+        "category": "Peras",
+        "icon": "$(files)"
+      },
+      {
+        "command": "peras.pasteFile",
+        "title": "Paste",
+        "category": "Peras",
+        "icon": "$(file-symlink-file)"
+      },
+      {
+        "command": "peras.solutionExplorer.refresh",
+        "title": "Refresh Solution Explorer",
+        "category": "Peras",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "peras.solutionExplorer.addProject",
+        "title": "Add Existing Project to Solution",
+        "category": "Peras",
+        "icon": "$(add)"
+      },
+      {
+        "command": "peras.solutionExplorer.addNewProject",
+        "title": "Create and Add New Project",
+        "category": "Peras",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "peras.solutionExplorer.removeProject",
+        "title": "Remove Project from Solution",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.solutionExplorer.setStartupProject",
+        "title": "Set as Startup Project",
+        "category": "Peras",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "peras.debug.generateLaunchJson",
+        "title": "Generate launch.json for .NET",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.test.runAll",
+        "title": "Run All Tests",
+        "category": "Peras",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "peras.test.debug",
+        "title": "Debug Tests",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.showWelcome",
+        "title": "Show Welcome Page",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.selectConfiguration",
+        "title": "Select Build Configuration",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.selectTargetFramework",
+        "title": "Select Target Framework",
+        "category": "Peras"
+      },
+      {
+        "command": "peras.ef.addMigration",
+        "title": "EF Core: Add Migration",
+        "category": "Peras",
+        "icon": "$(database)"
+      },
+      {
+        "command": "peras.ef.updateDatabase",
+        "title": "EF Core: Update Database",
+        "category": "Peras",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "peras.debugProject",
+        "title": "Debug Project",
+        "category": "Peras",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "peras.scaffold",
+        "title": "Add Scaffolded Item...",
+        "category": "Peras",
+        "icon": "$(code)"
+      },
+      {
+        "command": "peras.diagnostics.profiler",
+        "title": "Open Diagnostics Profiler",
+        "category": "Peras",
+        "icon": "$(pulse)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "peras-explorer",
+          "title": "Peras .NET",
+          "icon": "media/dotnet-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "peras-explorer": [
+        {
+          "id": "perasSolutionExplorer",
+          "name": "Solution Explorer",
+          "icon": "$(list-tree)",
+          "contextualTitle": "Solution Explorer"
+        },
+        {
+          "id": "perasWelcome",
+          "name": "Get Started",
+          "when": "!peras.hasSolution",
+          "type": "webview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "perasSolutionExplorer",
+        "contents": "No .NET solution or project found.\n[New Project](command:peras.newProject)\n[Open Solution](command:peras.openSolution)\n[Show Welcome](command:peras.showWelcome)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "peras.solutionExplorer.refresh",
+          "when": "view == perasSolutionExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "peras.solutionExplorer.addNewProject",
+          "when": "view == perasSolutionExplorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "peras.solutionExplorer.addProject",
+          "when": "view == perasSolutionExplorer",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "peras.solutionExplorer.addNewProject",
+          "when": "view == perasSolutionExplorer && viewItem == solution",
+          "group": "3_add@1"
+        },
+        {
+          "command": "peras.solutionExplorer.addProject",
+          "when": "view == perasSolutionExplorer && viewItem == solution",
+          "group": "3_add@2"
+        },
+        {
+          "command": "peras.addFolder",
+          "when": "view == perasSolutionExplorer && viewItem == solution",
+          "group": "3_add@3"
+        },
+        {
+          "command": "peras.build",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "1_build@1"
+        },
+        {
+          "command": "peras.run",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "1_build@2"
+        },
+        {
+          "command": "peras.runWithHotReload",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "1_build@3"
+        },
+        {
+          "command": "peras.debugProject",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "1_build@4"
+        },
+        {
+          "command": "peras.clean",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "1_build@5"
+        },
+        {
+          "command": "peras.nugetManager",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "2_manage@1"
+        },
+        {
+          "command": "peras.addFile",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@1"
+        },
+        {
+          "command": "peras.addFolder",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@1_1"
+        },
+        {
+          "command": "peras.addClass",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@2"
+        },
+        {
+          "command": "peras.addInterface",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@3"
+        },
+        {
+          "command": "peras.pasteFile",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@4"
+        },
+        {
+          "command": "peras.scaffold",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(project|folder)$/",
+          "group": "3_add@5"
+        },
+        {
+          "command": "peras.cutFile",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(file|folder)$/",
+          "group": "4_edit@1"
+        },
+        {
+          "command": "peras.copyFile",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(file|folder)$/",
+          "group": "4_edit@2"
+        },
+        {
+          "command": "peras.deleteFile",
+          "when": "view == perasSolutionExplorer && viewItem =~ /^(file|folder)$/",
+          "group": "4_edit@3"
+        },
+        {
+          "command": "peras.addProjectReference",
+          "when": "view == perasSolutionExplorer && viewItem == dependencies",
+          "group": "4_refs@1"
+        },
+        {
+          "command": "peras.addNuGetPackage",
+          "when": "view == perasSolutionExplorer && viewItem == dependencies",
+          "group": "4_refs@2"
+        },
+        {
+          "command": "peras.solutionExplorer.setStartupProject",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "5_config@1"
+        },
+        {
+          "command": "peras.debug.generateLaunchJson",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "5_debug@2"
+        },
+        {
+          "command": "peras.diagnostics.profiler",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "5_debug@3"
+        },
+        {
+          "command": "peras.solutionExplorer.removeProject",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "6_remove@1"
+        },
+        {
+          "command": "peras.ef.addMigration",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "7_ef@1"
+        },
+        {
+          "command": "peras.ef.updateDatabase",
+          "when": "view == perasSolutionExplorer && viewItem == project",
+          "group": "7_ef@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "peras.solutionExplorer.refresh",
+          "when": "peras.hasSolution"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "peras.build",
+        "key": "ctrl+shift+b",
+        "when": "peras.hasSolution"
+      },
+      {
+        "command": "peras.run",
+        "key": "ctrl+f5",
+        "when": "peras.hasSolution"
+      },
+      {
+        "command": "peras.runWithHotReload",
+        "key": "ctrl+shift+f5",
+        "when": "peras.hasSolution"
+      },
+      {
+        "command": "peras.newProject",
+        "key": "ctrl+shift+n"
+      },
+      {
+        "command": "peras.nugetManager",
+        "key": "ctrl+shift+g",
+        "when": "peras.hasSolution"
+      }
+    ],
+    "configuration": {
+      "title": "Peras .NET Dev Kit",
+      "properties": {
+        "peras.dotnetPath": {
+          "type": "string",
+          "default": "dotnet",
+          "description": "Path to the dotnet CLI executable."
+        },
+        "peras.defaultConfiguration": {
+          "type": "string",
+          "enum": [
+            "Debug",
+            "Release"
+          ],
+          "default": "Debug",
+          "description": "Default build configuration."
+        },
+        "peras.buildOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically build on file save."
+        },
+        "peras.diagnosticsOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run diagnostics analysis on file save."
+        },
+        "peras.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run dotnet format on file save."
+        },
+        "peras.nuget.localFeedPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional local NuGet feed paths for offline use."
+        },
+        "peras.nuget.globalPackagesFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Override path for the global NuGet packages folder."
+        },
+        "peras.showWelcomeOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the welcome view when no solution is loaded."
+        },
+        "peras.hotReload.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable hot reload support via dotnet watch."
+        },
+        "peras.targetFrameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "net8.0",
+            "net9.0",
+            "net10.0"
+          ],
+          "description": "Supported target frameworks."
+        },
+        "peras.analysis.enableUnusedUsings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect unused using directives."
+        },
+        "peras.analysis.enableNamingConventions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check C# naming conventions."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "peras-dotnet",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The dotnet command to execute (build, run, test, publish, clean, restore)."
+          },
+          "project": {
+            "type": "string",
+            "description": "Path to the project or solution file."
+          },
+          "configuration": {
+            "type": "string",
+            "description": "Build configuration (Debug/Release)."
+          },
+          "framework": {
+            "type": "string",
+            "description": "Target framework."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional arguments."
+          }
+        }
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "peras-coreclr",
+        "label": "Peras .NET Core",
+        "languages": [
+          "csharp"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to the application dll."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Command line arguments."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Working directory."
+              },
+              "env": {
+                "type": "object",
+                "description": "Environment variables."
+              },
+              "console": {
+                "type": "string",
+                "enum": [
+                  "internalConsole",
+                  "integratedTerminal",
+                  "externalTerminal"
+                ],
+                "default": "internalConsole"
+              },
+              "stopAtEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "processId": {
+                "type": "string",
+                "description": "The process ID to attach to."
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Peras .NET: Launch Console App",
+            "description": "Launch a .NET console application",
+            "body": {
+              "name": ".NET Core Launch (console)",
+              "type": "coreclr",
+              "request": "launch",
+              "preLaunchTask": "peras-dotnet: build",
+              "program": "${workspaceFolder}/bin/Debug/${input:targetFramework}/${workspaceFolderBasename}.dll",
+              "args": [],
+              "cwd": "${workspaceFolder}",
+              "console": "integratedTerminal",
+              "stopAtEntry": false,
+              "hotReloadProfile": "default",
+              "env": {
+                "DOTNET_MODIFIABLE_ASSEMBLIES": "debug"
+              }
+            }
+          },
+          {
+            "label": "Peras .NET: Launch Web App",
+            "description": "Launch a .NET web application",
+            "body": {
+              "name": ".NET Core Launch (web)",
+              "type": "coreclr",
+              "request": "launch",
+              "preLaunchTask": "peras-dotnet: build",
+              "program": "${workspaceFolder}/bin/Debug/${input:targetFramework}/${workspaceFolderBasename}.dll",
+              "args": [],
+              "cwd": "${workspaceFolder}",
+              "hotReloadProfile": "aspnetcore",
+              "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "DOTNET_MODIFIABLE_ASSEMBLIES": "debug"
+              },
+              "stopAtEntry": false,
+              "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+              }
+            }
+          },
+          {
+            "label": "Peras .NET: Attach to Process",
+            "description": "Attach to a running .NET process",
+            "body": {
+              "name": ".NET Core Attach",
+              "type": "coreclr",
+              "request": "attach",
+              "processId": "${command:pickProcess}"
+            }
+          }
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "csharp",
+        "path": "./src/snippets/csharp.json"
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "peras-dotnet",
+        "owner": "peras",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.+)\\((\\d+),(\\d+)\\):\\s+(error|warning)\\s+(.+):\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx @vscode/vsce package",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.3.0"
+  }
+}
